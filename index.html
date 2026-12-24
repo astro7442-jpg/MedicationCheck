@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0a0f17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Medicina">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./icons/icon-192.png">
+<title>Mi medicamento</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main class="app">
+
+  <header class="top">
+    <div>
+      <div id="dayName" class="top__day">—</div>
+      <div id="dayDate" class="top__date">—</div>
+    </div>
+    <div id="nowTime" class="top__time">—</div>
+  </header>
+
+  <section id="headline" class="headline" aria-live="polite">
+    <div id="hKicker" class="headline__kicker"></div>
+    <div id="hMain" class="headline__main"></div>
+    <div id="hSub" class="headline__sub"></div>
+  </section>
+
+  <section class="progress" aria-label="Progreso de hoy">
+    <div id="segs" class="segs"></div>
+    <div id="progressText" class="progress__text"></div>
+  </section>
+
+  <section id="doses" class="doses" aria-label="Tomas"></section>
+
+  <details class="help">
+    <summary>¿Cómo hago que me avise a la hora?</summary>
+    <div class="help__body">
+      <p>iOS no permite que una app web programe notificaciones sin internet, así que esta app no puede avisarte sola. Lo que sí funciona sin internet es una alarma del Reloj:</p>
+      <ol>
+        <li>Abre la app <b>Reloj</b> → <b>Alarma</b> → <b>+</b>.</li>
+        <li>Pon la hora (8:00 AM), en <b>Etiqueta</b> escribe «Medicamento», en <b>Repetir</b> elige todos los días y guarda.</li>
+        <li>Repite con 2:00 PM, 8:00 PM y 2:00 AM.</li>
+      </ol>
+      <p>Las alarmas del Reloj suenan aunque el teléfono esté en silencio.</p>
+      <p><b>Cómo funciona el día:</b> las marcas se reinician cada día a las 5:00 AM, así la toma de las 2:00 AM cuenta para el día anterior. Todo se guarda solo en este iPhone.</p>
+    </div>
+  </details>
+
+  <p id="offlineStatus" class="offline" role="status"></p>
+</main>
+<script src="./logic.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
